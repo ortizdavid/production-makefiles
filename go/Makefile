@@ -25,7 +25,7 @@ RESET  := \033[0m
 APP_NAME     := $(or $(APP_NAME), app)
 APP_PORT     := $(or $(APP_PORT), 8080)
 SWAG_DIR     := ./docs
-DOCKER_IMAGE := $(APP_NAME):latest
+DOCKER_IMAGE := $(APP_NAME)
 
 DATABASE_URL := postgres://$(DB_USER):$(DB_PASSWORD)@$(DB_HOST):$(DB_PORT)/$(DB_NAME)?sslmode=$(DB_SSLMODE)
 
