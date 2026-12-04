@@ -29,7 +29,7 @@ APP_PORT     := $(or $(APP_PORT), 8000)
 VENV         := $(shell if [ -d ".venv" ]; then echo ".venv"; else echo "venv"; fi)
 PYTHON       := $(VENV)/bin/python
 PIP          := $(VENV)/bin/pip
-DOCKER_IMAGE := $(APP_NAME):latest
+DOCKER_IMAGE := $(APP_NAME)
 
 # MongoDB Configuration with Fallbacks
 MONGO_URI    ?= $(shell grep '^MONGO_URI=' .env 2>/dev/null | cut -d '=' -f2-)
