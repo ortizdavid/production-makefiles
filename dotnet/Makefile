@@ -33,11 +33,18 @@ MIGRATIONS_DIR := src/Common/Infrastructure/Database/Migrations
 # =========================
 # Core Build & Execution
 # =========================
-.PHONY: build run watch clean install
+.PHONY: build build-light run watch clean install
 
 build: ## Build the .NET project
 	@echo "$(BLUE)Building $(PROJECT_FILE)...$(RESET)"
 	dotnet build $(PROJECT_FILE)
+
+build-light: ## Compile o project without shared compilation (less RAM usage)
+	@dotnet build $(PROJECT_FILE) --no-restore -p:UseSharedCompilation=false
+
+stop-build: ## stop processes related dotnet
+	-@pkill -f "dotnet watch" 2>/dev/null || true
+	@dotnet build-server shutdown
 
 run: ## Run the API application locally in Development mode
 	@echo "$(CYAN)Starting $(PROJECT_NAME) API...$(RESET)"
