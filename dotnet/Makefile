@@ -34,7 +34,7 @@ RESET  := \033[0m
 PROJECT_NAME   ?= PerformanceEvaluation
 PROJECT_FILE   := $(PROJECT_NAME).csproj
 ENV            := ASPNETCORE_ENVIRONMENT=Development
-MIGRATIONS_DIR := src/Common/Infrastructure/Database/Migrations
+MIGRATIONS_DIR := your/migration/path
 
 
 # =========================
