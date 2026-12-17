@@ -16,7 +16,7 @@ DB_NAME := $(shell printf '%s\n' '$(CONN_STR)' | grep -o 'Database=[^;]*' | cut 
 DB_USER := $(shell printf '%s\n' '$(CONN_STR)' | grep -o 'Username=[^;]*' | cut -d= -f2-)
 DB_PASS := $(shell printf '%s\n' '$(CONN_STR)' | grep -o 'Password=[^;]*' | cut -d= -f2-)
 
-# Exporta as variáveis para que fiquem disponíveis nos comandos/subshells
+# Export vars to commands/subshells
 export DB_HOST DB_PORT DB_NAME DB_USER DB_PASS
 
 # =========================
@@ -31,7 +31,7 @@ RESET  := \033[0m
 # =========================
 # Variables & Configuration
 # =========================
-PROJECT_NAME   ?= PerformanceEvaluation
+PROJECT_NAME   ?= YourProjectName
 PROJECT_FILE   := $(PROJECT_NAME).csproj
 ENV            := ASPNETCORE_ENVIRONMENT=Development
 MIGRATIONS_DIR := your/migration/path
