@@ -5,12 +5,19 @@
 SHELL := /bin/bash
 
 # =========================
-# Load Environment Variables
+# Load Database Config from appsettings.json
 # =========================
-ifneq (,$(wildcard ./.env))
-    include .env
-    export
-endif
+CONFIG_FILE := ./appsettings.json
+CONN_STR    := $(shell if [ -f "$(CONFIG_FILE)" ]; then grep -o '"DefaultConnection"[[:space:]]*:[[:space:]]*"[^"]*"' "$(CONFIG_FILE)" | sed 's/.*"DefaultConnection"[[:space:]]*:[[:space:]]*"//;s/"$$//'; fi)
+
+DB_HOST := $(shell printf '%s\n' '$(CONN_STR)' | grep -o 'Host=[^;]*' | cut -d= -f2-)
+DB_PORT := $(shell printf '%s\n' '$(CONN_STR)' | grep -o 'Port=[^;]*' | cut -d= -f2-)
+DB_NAME := $(shell printf '%s\n' '$(CONN_STR)' | grep -o 'Database=[^;]*' | cut -d= -f2-)
+DB_USER := $(shell printf '%s\n' '$(CONN_STR)' | grep -o 'Username=[^;]*' | cut -d= -f2-)
+DB_PASS := $(shell printf '%s\n' '$(CONN_STR)' | grep -o 'Password=[^;]*' | cut -d= -f2-)
+
+# Exporta as variáveis para que fiquem disponíveis nos comandos/subshells
+export DB_HOST DB_PORT DB_NAME DB_USER DB_PASS
 
 # =========================
 # Terminal Colors
@@ -33,13 +40,13 @@ MIGRATIONS_DIR := src/Common/Infrastructure/Database/Migrations
 # =========================
 # Core Build & Execution
 # =========================
-.PHONY: build build-light run watch clean install
+.PHONY: build build-light stop-build run watch clean install
 
 build: ## Build the .NET project
 	@echo "$(BLUE)Building $(PROJECT_FILE)...$(RESET)"
 	dotnet build $(PROJECT_FILE)
 
-build-light: ## Compile o project without shared compilation (less RAM usage)
+build-light: ## Compile the project without shared compilation (less RAM usage)
 	@dotnet build $(PROJECT_FILE) --no-restore -p:UseSharedCompilation=false
 
 stop-build: ## stop processes related dotnet
@@ -84,7 +91,7 @@ db-drop: ## Drop the database (Dangerous)
 # =========================
 # Testing & Code Quality
 # =========================
-.PHONY: test lint format
+.PHONY: test lint format vuln-check
 
 test: ## Run unit and integration tests
 	@echo "$(CYAN)Running test suite...$(RESET)"
